@@ -40,6 +40,7 @@
     <ProjectReference Include="..\AI.RulesEngine.Data\AI.RulesEngine.Data.csproj">
       <PrivateAssets>AI.RulesEngine.Data</PrivateAssets>
     </ProjectReference>
+    <ProjectReference Include="..\AI.RulesEngine.Dto\AI.RulesEngine.Dto.csproj" />
     <ProjectReference Include="..\AI.RulesEngine.Entities\AI.RulesEngine.Entities.csproj" />
     <ProjectReference Include="..\AI.RulesEngine.Managers\AI.RulesEngine.Managers.csproj" />
     <ProjectReference Include="..\AI.RulesEngine.Repositories\AI.RulesEngine.Repositories.csproj" />

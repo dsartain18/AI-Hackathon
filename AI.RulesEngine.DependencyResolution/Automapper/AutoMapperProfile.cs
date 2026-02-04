@@ -1,3 +1,5 @@
+using AI.RulesEngine.Dto;
+using AI.RulesEngine.Entities.Entities;
 using AutoMapper;
 
 namespace AI.RulesEngine.DependencyResolution.Automapper
@@ -9,6 +11,7 @@ namespace AI.RulesEngine.DependencyResolution.Automapper
             // Add your AutoMapper mappings here
             // Example:
             // CreateMap<SourceDto, DestinationEntity>().ReverseMap();
+            CreateMap<ProductDto, ProductEntity>().ReverseMap();
         }
     }
 }

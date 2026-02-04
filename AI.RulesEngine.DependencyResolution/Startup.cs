@@ -16,6 +16,7 @@ using Microsoft.OpenApi.Models;
 using Autofac;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Cors.Infrastructure;
+using AutoMapper;
 
 namespace AI.RulesEngine.DependencyResolution
 {
@@ -36,6 +37,11 @@ namespace AI.RulesEngine.DependencyResolution
             try
             {
                 services.AddApplicationInsightsTelemetry();
+
+                var serviceProvider = services.BuildServiceProvider();
+                _logger = serviceProvider.GetService<ILogger<Startup>>();
+
+                _logger.LogInformation("Entered API Startup");
 
                 // Add CORS
                 services.AddCors(options =>
@@ -72,14 +78,14 @@ namespace AI.RulesEngine.DependencyResolution
 
         private void SetCorsPolicy(CorsPolicyBuilder builder)
         {
-            string[]? deployedWebUrls = Configuration.GetValue<string>("CorsAllowedUrls:DeployedBlazorURLs")?.ToString()?.Split(',');
+            string[]? deployedWebUrls = Configuration.GetValue<string>("CorsAllowedUrls:DeployedWebURLs")?.ToString()?.Split(',');
 
             if (deployedWebUrls != null && deployedWebUrls.Length > 0)
             {
-                Array.ForEach(deployedWebUrls, url => _logger.LogInformation($"CorsAllowedUrls.DeployedBlazorURL: {url}"));
+                Array.ForEach(deployedWebUrls, url => _logger.LogInformation($"CorsAllowedUrls.DeployedWebURL: {url}"));
             }
 
-            string localURL = Configuration.GetValue<string>("CorsAllowedUrls:LocalBlazorURL") ?? "https://localhost:7000";
+            string localURL = Configuration.GetValue<string>("CorsAllowedUrls:LocalWebURL") ?? "https://localhost:7000";
 
         }
 
@@ -88,7 +94,17 @@ namespace AI.RulesEngine.DependencyResolution
         // here will override registrations made in ConfigureServices.
         public void ConfigureContainer(ContainerBuilder builder)
         {
-            builder.RegisterModule(new DependencyRegistrar());
+            builder.RegisterModule(new DependencyRegistrar(Configuration));
+            
+            // Register AutoMapper
+            builder.Register(context => 
+            {
+                var config = new MapperConfiguration(cfg =>
+                {
+                    cfg.AddProfile<Automapper.AutoMapperProfile>();
+                });
+                return config.CreateMapper();
+            }).As<IMapper>().SingleInstance();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

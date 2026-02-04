@@ -39,18 +39,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AI.RulesEngine.DependencyResolution\AI.RulesEngine.DependencyResolution.csproj">
-      <PrivateAssets></PrivateAssets>
-    </ProjectReference>
+    <ProjectReference Include="..\AI.RulesEngine.DependencyResolution\AI.RulesEngine.DependencyResolution.csproj" />
+    <ProjectReference Include="..\AI.RulesEngine.Dto\AI.RulesEngine.Dto.csproj" />
     <ProjectReference Include="..\AI.RulesEngine.Entities\AI.RulesEngine.Entities.csproj" />
     <ProjectReference Include="..\AI.RulesEngine.Managers\AI.RulesEngine.Managers.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\Admin\" />
-    <Folder Include="Controllers\Common\" />
-    <Folder Include="Controllers\UserManagement\" />
-    <Folder Include="DTO\" />
   </ItemGroup>
 
 </Project>

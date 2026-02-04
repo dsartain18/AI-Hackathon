@@ -149,7 +149,40 @@
         "enabledForTemplateDeployment": true,
         "enabledForDiskEncryption": false,
         "enableRbacAuthorization": false,
-        "accessPolicies": []
+        "accessPolicies": [
+          {
+            "tenantId": "[subscription().tenantId]",
+            "objectId": "da43737c-dab6-4a9c-ba28-872b3a1b72a2",
+            "permissions": {
+              "keys": [
+                "list"
+              ],
+              "secrets": [
+                "list",
+                "get"
+              ],
+              "certificates": [
+                "list"
+              ]
+            }
+          },
+          {
+            "tenantId": "[subscription().tenantId]",
+            "objectId": "0b81b530-6403-40e0-9ad0-539f795c4040",
+            "permissions": {
+              "keys": [
+                "list"
+              ],
+              "secrets": [
+                "list",
+                "get"
+              ],
+              "certificates": [
+                "list"
+              ]
+            }
+          }
+        ]
       },
       "tags": {
         "Environment": "[parameters('environment')]",
