@@ -368,6 +368,8 @@
       "properties": {
         "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('linuxAppServicePlanName'))]",
         "siteConfig": {
+          "linuxFxVersion": "NODE|18-lts",
+          "appCommandLine": "node server.js",
           "appSettings": [
             {
               "name": "APPINSIGHTS_INSTRUMENTATIONKEY",
