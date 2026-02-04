@@ -65,7 +65,7 @@ class ProductsService {
     await this.loadConfig();
     
     try {
-      const response = await fetch(`${this.baseUrl}/Products/Get`, {
+      const response = await fetch(`${this.baseUrl}/api/Products/Get`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ class ProductsService {
     await this.loadConfig();
     
     try {
-      const response = await fetch(`${this.baseUrl}/Products/${id}`, {
+      const response = await fetch(`${this.baseUrl}/api/Products/${id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -117,7 +117,7 @@ class ProductsService {
     await this.loadConfig();
     
     try {
-      const response = await fetch(`${this.baseUrl}/Products/Rules`, {
+      const response = await fetch(`${this.baseUrl}/api/Products/Rules`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
