@@ -12,7 +12,7 @@
       "value": "Central US"
     },
     "appServicePlanSku": {
-      "value": "B1"
+      "value": "S1"
     },
     "appServicePlanCapacity": {
       "value": 1

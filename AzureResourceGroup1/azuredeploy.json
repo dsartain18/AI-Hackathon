@@ -30,7 +30,7 @@
     },
     "appServicePlanSku": {
       "type": "string",
-      "defaultValue": "B1",
+      "defaultValue": "S1",
       "metadata": {
         "description": "The SKU of App Service Plan"
       }
@@ -44,6 +44,7 @@
     },
     "sqlAdministratorLogin": {
       "type": "string",
+      "defaultValue": "airulesadmin",
       "metadata": {
         "description": "The administrator username of the SQL Server"
       }
@@ -338,7 +339,8 @@
       "name": "[concat(variables('sqlServerName'), '/', variables('sqlDatabaseName'))]",
       "location": "[parameters('location')]",
       "dependsOn": [
-        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
+        "[resourceId('Microsoft.KeyVault/vaults/secrets', variables('keyVaultName'), 'SqlAdminPassword')]"
       ],
       "sku": {
         "name": "[parameters('sqlDatabaseTier')]"
