@@ -94,6 +94,7 @@
   },
   "variables": {
     "appServicePlanName": "[concat(parameters('projectName'), '-asp-', parameters('environment'))]",
+    "linuxAppServicePlanName": "[concat(parameters('projectName'), '-asp-linux-', parameters('environment'))]",
     "appServiceName": "[concat(parameters('projectName'), '-web-', parameters('environment'))]",
     "apiAppServiceName": "[concat(parameters('projectName'), '-api-', parameters('environment'))]",
     "sqlServerName": "[concat(parameters('projectName'), '-sql-', parameters('environment'))]",
@@ -115,6 +116,24 @@
       },
       "kind": "app",
       "properties": {},
+      "tags": {
+        "Environment": "[parameters('environment')]",
+        "Project": "[parameters('projectName')]"
+      }
+    },
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2022-03-01",
+      "name": "[variables('linuxAppServicePlanName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('appServicePlanSku')]",
+        "capacity": "[parameters('appServicePlanCapacity')]"
+      },
+      "kind": "linux",
+      "properties": {
+        "reserved": true
+      },
       "tags": {
         "Environment": "[parameters('environment')]",
         "Project": "[parameters('projectName')]"
@@ -340,14 +359,14 @@
       "name": "[variables('appServiceName')]",
       "location": "[parameters('location')]",
       "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]",
+        "[resourceId('Microsoft.Web/serverfarms', variables('linuxAppServicePlanName'))]",
         "[resourceId('Microsoft.Insights/components', variables('appInsightsName'))]",
         "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
         "[resourceId('Microsoft.Sql/servers/databases', variables('sqlServerName'), variables('sqlDatabaseName'))]"
       ],
-      "kind": "app",
+      "kind": "app,linux",
       "properties": {
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('linuxAppServicePlanName'))]",
         "siteConfig": {
           "appSettings": [
             {
