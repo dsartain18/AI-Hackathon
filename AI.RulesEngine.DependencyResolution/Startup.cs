@@ -83,12 +83,23 @@ namespace AI.RulesEngine.DependencyResolution
         {
             string[]? deployedWebUrls = Configuration.GetValue<string>("CorsAllowedUrls:DeployedWebURLs")?.ToString()?.Split(',');
 
-            if (deployedWebUrls != null && deployedWebUrls.Length > 0)
-            {
-                Array.ForEach(deployedWebUrls, url => _logger.LogInformation($"CorsAllowedUrls.DeployedWebURL: {url}"));
-            }
+            string localURL = Configuration.GetValue<string>("CorsAllowedUrls:LocalWebURL") ?? "https://localhost:3000";
 
-            string localURL = Configuration.GetValue<string>("CorsAllowedUrls:LocalWebURL") ?? "https://localhost:7000";
+            if (deployedWebUrls != null && deployedWebUrls.Length > 0 && !String.IsNullOrWhiteSpace(deployedWebUrls[0]))
+            {                
+                Array.ForEach(deployedWebUrls, url => _logger.LogInformation($"CorsAllowedUrls.DeployedWebURL: {url}"));
+                // Deployed Environment URL set in release variable
+                builder.WithOrigins(deployedWebUrls);
+            }
+            else
+            {
+                // Localhost URL
+                builder.WithOrigins(localURL);
+            }
+            builder.AllowAnyHeader()
+                .WithMethods("GET", "PUT", "POST", "DELETE", "PATCH", "OPTIONS", "FETCH")
+                .AllowCredentials()
+                .SetPreflightMaxAge(TimeSpan.FromMilliseconds(3600));
 
         }
 
