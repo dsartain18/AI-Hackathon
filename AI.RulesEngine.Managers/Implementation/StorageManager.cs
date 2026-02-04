@@ -24,7 +24,7 @@ namespace AI.RulesEngine.Managers.Implementation
             _cache = cache ?? throw new ArgumentNullException(nameof(cache));
         }
 
-        public List<ProductEntity> GetProducts()
+        public async Task<List<ProductEntity>> GetProductsAsync()
         {
             // Try to get from cache first
             if (_cache.TryGetValue(ProductsCacheKey, out List<ProductEntity> cachedProducts))
@@ -33,7 +33,7 @@ namespace AI.RulesEngine.Managers.Implementation
             }
 
             // Not in cache, fetch from repository
-            var products = _storageRepository.GetProducts();
+            var products = await _storageRepository.GetProductsAsync();
 
             // Store in cache with sliding expiration
             var cacheOptions = new MemoryCacheEntryOptions()
@@ -45,7 +45,7 @@ namespace AI.RulesEngine.Managers.Implementation
             return products;
         }
 
-        public List<ProductRulesEntity> GetProductRules()
+        public async Task<List<ProductRulesEntity>> GetProductRulesAsync()
         {
             // Try to get from cache first
             if (_cache.TryGetValue(ProductRulesCacheKey, out List<ProductRulesEntity> cachedRules))
@@ -54,7 +54,7 @@ namespace AI.RulesEngine.Managers.Implementation
             }
 
             // Not in cache, fetch from repository
-            var productRules = _storageRepository.GetProductRules();
+            var productRules = await _storageRepository.GetProductRulesAsync();
 
             // Store in cache with sliding expiration
             var cacheOptions = new MemoryCacheEntryOptions()

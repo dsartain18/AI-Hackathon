@@ -20,9 +20,9 @@ namespace AI.RulesEngine.API.Controllers
         }
 
         [HttpGet("Get")]
-        public IActionResult GetProducts()
+        public async Task<IActionResult> GetProducts()
         {
-            var products = _storageManager.GetProducts();
+            var products = await _storageManager.GetProductsAsync();
 
             List<ProductDto> productsDto = _mapper.Map<List<ProductDto>>(products);
 
@@ -30,9 +30,9 @@ namespace AI.RulesEngine.API.Controllers
         }
 
         [HttpGet("Rules")]
-        public IActionResult GetProductRules()
+        public async Task<IActionResult> GetProductRules()
         {
-            var productRules = _storageManager.GetProductRules();
+            var productRules = await _storageManager.GetProductRulesAsync();
 
             List<ProductRulesDto> productRulesDto = _mapper.Map<List<ProductRulesDto>>(productRules);
             return Ok(productRulesDto);

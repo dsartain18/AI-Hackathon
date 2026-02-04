@@ -34,16 +34,6 @@ namespace AI.RulesEngine.Repositories.Implementation
             public List<ProductRulesEntity> ProductRules { get; set; }
         }
 
-        public List<ProductEntity> GetProducts()
-        {
-            return GetProductsAsync().GetAwaiter().GetResult();
-        }
-
-        public List<ProductRulesEntity> GetProductRules()
-        {
-            return GetProductRulesAsync().GetAwaiter().GetResult();
-        }
-
         public async Task<List<ProductEntity>> GetProductsAsync()
         {
             try

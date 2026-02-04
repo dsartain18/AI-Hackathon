@@ -9,9 +9,9 @@ namespace AI.RulesEngine.Repositories.Interfaces
 {
     public interface IStorageRepository
     {
-        public List<ProductEntity> GetProducts();
+        public Task<List<ProductEntity>> GetProductsAsync();
 
-        public List<ProductRulesEntity> GetProductRules();
+        public Task<List<ProductRulesEntity>> GetProductRulesAsync();
 
     }
 }
