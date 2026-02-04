@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "ai-rulesengine"
+    },
+    "environment": {
+      "value": "qa"
+    },
+    "location": {
+      "value": "Central US"
+    },
+    "appServicePlanSku": {
+      "value": "B1"
+    },
+    "appServicePlanCapacity": {
+      "value": 1
+    },
+    "sqlAdministratorLogin": {
+      "value": "airulesadmin"
+    },
+    "sqlAdministratorPassword": {
+      "value": "[concat('Z', 'A', 'Q', uniqueString(resourceGroup().id, subscription().id, 'qa'), 'q', 'a', 'x', '!')]"
+    },
+    "sqlDatabaseTier": {
+      "value": "Basic"
+    }
+  }
+}
