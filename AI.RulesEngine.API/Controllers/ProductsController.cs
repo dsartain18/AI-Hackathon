@@ -28,5 +28,14 @@ namespace AI.RulesEngine.API.Controllers
 
             return Ok(productsDto);
         }
+
+        [HttpGet("Rules")]
+        public IActionResult GetProductRules()
+        {
+            var productRules = _storageManager.GetProductRules();
+
+            List<ProductRulesDto> productRulesDto = _mapper.Map<List<ProductRulesDto>>(productRules);
+            return Ok(productRulesDto);
+        }
     }
 }

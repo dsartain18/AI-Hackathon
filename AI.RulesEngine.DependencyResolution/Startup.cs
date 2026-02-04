@@ -49,6 +49,9 @@ namespace AI.RulesEngine.DependencyResolution
                     options.AddPolicy(name: "CorsPolicy", SetCorsPolicy);
                 });
 
+                // Add memory cache for caching blob storage results
+                services.AddMemoryCache();
+
                 services.AddControllers();
                 services.AddEndpointsApiExplorer();
 

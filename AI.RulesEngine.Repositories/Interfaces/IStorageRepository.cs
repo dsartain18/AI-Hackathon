@@ -11,5 +11,7 @@ namespace AI.RulesEngine.Repositories.Interfaces
     {
         public List<ProductEntity> GetProducts();
 
+        public List<ProductRulesEntity> GetProductRules();
+
     }
 }

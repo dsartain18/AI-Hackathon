@@ -10,5 +10,6 @@ namespace AI.RulesEngine.Managers.Interfaces
     public interface IStorageManager
     {
         public List<ProductEntity> GetProducts();
+        public List<ProductRulesEntity> GetProductRules();
     }
 }
