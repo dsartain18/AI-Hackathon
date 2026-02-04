@@ -98,9 +98,9 @@ namespace AI.RulesEngine.DependencyResolution
         public void ConfigureContainer(ContainerBuilder builder)
         {
             builder.RegisterModule(new DependencyRegistrar(Configuration));
-            
+
             // Register AutoMapper
-            builder.Register(context => 
+            builder.Register(context =>
             {
                 var config = new MapperConfiguration(cfg =>
                 {
@@ -113,11 +113,10 @@ namespace AI.RulesEngine.DependencyResolution
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            if (env.IsDevelopment() || env.IsProduction())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "AI.RulesEngine API v1"));
-            }
+
+            app.UseSwagger();
+            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "AI.RulesEngine API v1"));
+
 
             app.UseHttpsRedirection();
             app.UseRouting();
@@ -146,7 +145,7 @@ namespace AI.RulesEngine.DependencyResolution
                 return builder.AddBlobServiceClient(serviceUriOrConnectionString);
             }
         }
-        
+
         public static IAzureClientBuilder<QueueServiceClient, QueueClientOptions> AddQueueServiceClient(
             this AzureClientFactoryBuilder builder, string serviceUriOrConnectionString, bool preferMsi)
         {
